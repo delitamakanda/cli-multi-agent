@@ -100,3 +100,21 @@ uv run pytest
 uv run ruff check .
 uv run mypy .
 ```
+
+## Multi-agent workflow
+
+```text
+Feature request
+      │
+      ▼
+  PLANNER        reads the codebase, writes plans/<feature>.md
+      │
+      ▼
+ IMPLEMENTER     follows the plan, changes the code, runs the tests
+      │
+      ▼
+  REVIEWER       checks the changes against the plan, runs the tests, flags problems
+      │
+      ▼
+    Done         (or back to the implementer if there are problems)
+```
